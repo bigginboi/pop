@@ -1,0 +1,113 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    --background: 0 0% 100%;
+    --foreground: 160 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 10% 10%;
+    --primary: 160 65% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 20% 95%;
+    --secondary-foreground: 160 10% 10%;
+    --muted: 160 10% 95%;
+    --muted-foreground: 160 5% 45%;
+    --accent: 160 25% 92%;
+    --accent-foreground: 160 10% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 160 15% 88%;
+    --input: 160 15% 88%;
+    --ring: 160 65% 42%;
+    --natural: 160 65% 42%;
+    --natural-foreground: 0 0% 100%;
+    --processed: 35 95% 55%;
+    --processed-foreground: 160 10% 10%;
+    --synthetic: 25 95% 55%;
+    --synthetic-foreground: 160 10% 10%;
+    --verdict-better: 160 65% 42%;
+    --verdict-occasional: 40 95% 55%;
+    --verdict-avoid: 25 95% 55%;
+    --evolving-bg: 45 100% 95%;
+    --evolving-border: 45 80% 80%;
+    --chart-1: 160 65% 42%;
+    --chart-2: 35 95% 55%;
+    --chart-3: 25 95% 55%;
+    --chart-4: 200 70% 50%;
+    --chart-5: 280 65% 60%;
+    --sidebar-background: 160 20% 98%;
+    --sidebar-foreground: 160 10% 10%;
+    --sidebar-primary: 160 65% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 160 20% 95%;
+    --sidebar-accent-foreground: 160 10% 10%;
+    --sidebar-border: 160 15% 88%;
+    --sidebar-ring: 160 65% 42%;
+  }
+
+  .dark {
+    --background: 160 15% 8%;
+    --foreground: 160 5% 95%;
+    --card: 160 15% 10%;
+    --card-foreground: 160 5% 95%;
+    --popover: 160 15% 10%;
+    --popover-foreground: 160 5% 95%;
+    --primary: 160 60% 50%;
+    --primary-foreground: 160 15% 8%;
+    --secondary: 160 10% 15%;
+    --secondary-foreground: 160 5% 95%;
+    --muted: 160 10% 15%;
+    --muted-foreground: 160 5% 60%;
+    --accent: 160 10% 18%;
+    --accent-foreground: 160 5% 95%;
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 160 5% 95%;
+    --border: 160 10% 20%;
+    --input: 160 10% 20%;
+    --ring: 160 60% 50%;
+    --natural: 160 60% 50%;
+    --natural-foreground: 160 15% 8%;
+    --processed: 35 90% 60%;
+    --processed-foreground: 160 15% 8%;
+    --synthetic: 25 90% 60%;
+    --synthetic-foreground: 160 15% 8%;
+    --verdict-better: 160 60% 50%;
+    --verdict-occasional: 40 90% 60%;
+    --verdict-avoid: 25 90% 60%;
+    --evolving-bg: 45 50% 15%;
+    --evolving-border: 45 40% 30%;
+    --chart-1: 160 60% 50%;
+    --chart-2: 35 90% 60%;
+    --chart-3: 25 90% 60%;
+    --chart-4: 200 70% 55%;
+    --chart-5: 280 65% 65%;
+    --sidebar-background: 160 15% 10%;
+    --sidebar-foreground: 160 5% 95%;
+    --sidebar-primary: 160 60% 50%;
+    --sidebar-primary-foreground: 160 15% 8%;
+    --sidebar-accent: 160 10% 15%;
+    --sidebar-accent-foreground: 160 5% 95%;
+    --sidebar-border: 160 10% 20%;
+    --sidebar-ring: 160 60% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}

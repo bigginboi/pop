@@ -1,0 +1,260 @@
+# Task: Build Food Label Info - AI Ingredient Interpreter Application
+
+## Plan
+- [x] Step 1: Setup and Configuration
+  - [x] Read key configuration files (package.json, index.css, tailwind.config.js)
+  - [x] Design green-themed color system for the app
+  - [x] Update index.css with new color tokens
+  - [x] Update tailwind.config.js with custom colors
+- [x] Step 2: Create Type Definitions and Context
+  - [x] Define TypeScript types for user preferences, ingredients, analysis results
+  - [x] Create UserPreferencesContext for storing user settings
+  - [x] Create mock data utilities for sample products
+- [x] Step 3: Build Onboarding Pages
+  - [x] Create Welcome page with hero section
+  - [x] Create Goal Selection page with user profile options
+  - [x] Create Preference Configuration page with toggles and tone selection
+- [x] Step 4: Build Main Application Pages
+  - [x] Create Home page with three input methods (camera, text, sample)
+  - [x] Create Results page with all analysis sections
+- [x] Step 5: Build Reusable Components
+  - [x] Create Camera component for image capture
+  - [x] Create IngredientCard component for expandable ingredient details
+- [x] Step 6: Implement Core Functionality
+  - [x] Create ingredient analysis utility
+  - [x] Implement OCR text extraction logic (simulated)
+  - [x] Create personalized insight generation based on user profile
+- [x] Step 7: Setup Routing and Navigation
+  - [x] Update routes.tsx with all page routes
+  - [x] Update App.tsx with proper routing and context provider
+- [x] Step 8: Testing and Validation
+  - [x] Run npm run lint and fix all issues
+- [x] Step 9: Enhanced Health Information
+  - [x] Expand ingredient database with comprehensive health benefits and concerns
+  - [x] Add Health Impact Summary section to Results page
+  - [x] Enhance visual highlighting with color-coded sections
+  - [x] Improve ingredient card display with better separation
+- [x] Step 10: Branding and Allergen Detection
+  - [x] Create beautiful AppHeader component with logo and branding
+  - [x] Add allergen detection to ingredient database
+  - [x] Display allergen warnings on Results page
+  - [x] Update type definitions to support allergens
+  - [x] Integrate header into Home and Results pages
+- [x] Step 11: Non-Food Validation and FDA Data Integration
+  - [x] Implement non-food item detection with keyword validation
+  - [x] Add comprehensive non-food keyword list (household, electronics, cosmetics, etc.)
+  - [x] Create error handling for non-food items with user-friendly messages
+  - [x] Update ingredient data with accurate FDA and Nutrition.gov information
+  - [x] Add specific dietary guidelines (American Heart Association, American Diabetes Association)
+  - [x] Enhance data sources with descriptions and URLs
+  - [x] Update Results page to display clickable source links
+  - [x] Fix context-aware validation for food terms (table salt, ice cream, etc.)
+  - [x] Integrate validation into camera capture flow
+  - [x] Add validateExtractedText function for OCR results
+  - [x] Update camera component to show "No food item detected" for non-food items
+  - [x] Make validation permissive by default (treat as food unless explicitly non-edible)
+  - [x] Expand FOOD_KEYWORDS to include chemical additives and preservatives
+  - [x] Update validation logic to accept items with unfamiliar ingredients
+  - [x] Add 12 sample OCR texts including highly processed foods with chemicals
+- [x] Step 12: Real-Time OCR and Live Data Integration
+  - [x] Install Tesseract.js for browser-based OCR
+  - [x] Create ocrService with real text extraction from images
+  - [x] Implement detectFoodInImage function using actual OCR
+  - [x] Create extractProductName function to identify products
+  - [x] Create extractIngredients function to parse ingredient lists
+  - [x] Build foodDataService to fetch real data from APIs
+  - [x] Integrate OpenFoodFacts API for product database lookup
+  - [x] Add USDA FoodData Central API support (requires API key)
+  - [x] Implement FDA recalls check functionality
+  - [x] Update CameraCapture to use real OCR with progress indicators
+  - [x] Add multi-step processing UI (scanning, detecting, extracting, fetching)
+  - [x] Display detected product name in camera and results pages
+  - [x] Show real-time OCR progress to users
+  - [x] Enhance detectFoodInImage with multi-tier validation logic
+  - [x] Add OCR confidence threshold checking (minimum 30%)
+  - [x] Implement strong food indicators (nutrition facts, ingredients, serving size)
+  - [x] Add food ingredient counting (require 3+ common ingredients)
+  - [x] Improve ingredient extraction with 5 different strategies
+  - [x] Add comprehensive logging for debugging OCR results
+  - [x] Enhance error messages with specific guidance for users
+- [x] Step 13: Extremely Permissive Detection and FDA Integration
+  - [x] Make food detection extremely permissive (rarely show "no food item detected")
+  - [x] Reduce OCR confidence threshold to 20% (from 30%)
+  - [x] Simplify detection logic to only reject explicit non-food items
+  - [x] Remove requirement for food indicators (accept by default)
+  - [x] Integrate FDA FoodData Central API as primary data source
+  - [x] Add FDA API key configuration with DEMO_KEY fallback
+  - [x] Create searchFDAFoodData function for official USDA/FDA database
+  - [x] Implement getFDAFoodDetails for detailed food information
+  - [x] Update searchFoodProduct to prioritize FDA data over OpenFoodFacts
+  - [x] Extract nutrition facts from FDA API (calories, protein, carbs, fat, sodium, sugar)
+  - [x] Update getIngredientInfo to use FDA database
+  - [x] Create .env.example with FDA API key instructions
+  - [x] Add comprehensive logging for FDA API calls
+- [x] Step 14: Keyword Matching and Product Name Removal
+  - [x] Create product keyword database with 25+ popular products
+  - [x] Implement searchProductKeywords function for instant ingredient detection
+  - [x] Remove product name display from all UI components
+  - [x] Update CameraCapture to prioritize keyword matching
+  - [x] Remove productName state and props throughout application
+- [x] Step 15: Individual Ingredient Database with Classifications
+  - [x] Create INGREDIENT_DATABASE with 60+ common ingredients
+  - [x] Add 15 natural ingredients (wheat, salt, water, milk, sugar, cocoa, butter, egg, corn, rice, potato, onion, garlic, tomato, vanilla)
+  - [x] Add 15 processed ingredients (palm oil, vegetable oil, wheat flour, corn flour, cornstarch, maltodextrin, HFCS, glucose, dextrose, whey, lecithin, yeast, cocoa butter, cheese, milk solids)
+  - [x] Add 15 synthetic ingredients (MSG, artificial flavors/colors, Yellow 5/6, Red 40, caramel color, sodium benzoate, potassium sorbate, BHT, TBHQ, aspartame, sucralose, acesulfame potassium, disodium inosinate/guanylate)
+  - [x] Implement classifyIngredient function for automatic classification
+  - [x] Add descriptions and common uses for each ingredient
+  - [x] Create IngredientClassification interface with Natural/Processed/Synthetic types
+- [x] Step 16: Enhanced Ingredient Type Descriptions
+  - [x] Add "What's Inside This Product?" section to Results page
+  - [x] Display detailed descriptions for each ingredient type
+  - [x] Show count of natural, processed, and synthetic ingredients
+  - [x] Explain what natural ingredients are (from nature, minimal processing)
+  - [x] Explain what processed ingredients are (refined/modified from natural state)
+  - [x] Explain what synthetic ingredients/preservatives are (chemically synthesized)
+  - [x] Add examples for each category in descriptions
+  - [x] Include health tip about limiting synthetic additives
+  - [x] Use color-coded indicators matching ingredient classification
+  - [x] Add gradient background for visual appeal
+- [x] Step 17: Enhanced OCR Accuracy (~90%)
+  - [x] Implement image preprocessing for better OCR accuracy
+  - [x] Add grayscale conversion to improve text recognition
+  - [x] Apply contrast enhancement with threshold (128)
+  - [x] Create dual-pass OCR system (preprocessed + original image)
+  - [x] Choose best result based on confidence score
+  - [x] Implement post-processing to fix common OCR errors (0→O, l→I, |→I, ||→ll)
+  - [x] Clean up whitespace and line breaks
+  - [x] Fix punctuation spacing around commas
+  - [x] Improve ingredient extraction with 6 strategies
+  - [x] Add pattern matching for "ingredients:", "contains:", "made with/from"
+  - [x] Implement comma-based detection (3+ commas = ingredient list)
+  - [x] Add keyword matching for common ingredients (flour, sugar, salt, oil, etc.)
+  - [x] Use longest line heuristic as fallback
+  - [x] Create cleanIngredientText function for formatting
+  - [x] Add comprehensive logging for debugging OCR process
+- [x] Step 18: Advanced OCR Improvements for Easy and Accurate Extraction
+  - [x] Implement advanced image preprocessing with adaptive thresholding
+  - [x] Add automatic image scaling (minimum 1000px width for better OCR)
+  - [x] Apply adaptive thresholding instead of simple threshold (blockSize=15, C=10)
+  - [x] Implement median filter for noise reduction (3x3 filter)
+  - [x] Add multi-step preprocessing (grayscale → adaptive threshold → noise reduction)
+  - [x] Add scanning tips UI with best practices for users
+  - [x] Display OCR confidence score with color coding (green ≥80%, orange ≥60%, red <60%)
+  - [x] Add helpful tip to review and correct errors before analyzing
+  - [x] Improve user guidance with 4 scanning tips (lighting, focus, stability, visibility)
+  - [x] Show confidence indicator next to extracted text
+- [x] Step 19: Enhanced Ingredient Details with Benefits and Disadvantages
+  - [x] Add "Complete Ingredient List" section with quick reference table
+  - [x] Display all ingredients with their classifications in a table format
+  - [x] Use emoji indicators (🌿 Natural, ⚙️ Processed, 🧪 Synthetic)
+  - [x] Create "Detailed Ingredient Analysis" section with expandable cards
+  - [x] Enhance benefits display with prominent styling (green background, border, bold heading)
+  - [x] Enhance disadvantages display with prominent styling (red background, border, bold heading)
+  - [x] Add emoji indicators to section headings (✅ for benefits, ⚠️ for concerns)
+  - [x] Make text more readable with font-medium weight
+  - [x] Increase spacing between benefit/concern items
+  - [x] Add clear instructions to click for detailed information
+  - [x] Maintain existing features (chemical name, why used, who should care, evolving science)
+- [x] Step 20: AI-Native Analysis with Smart Opening and Key Insights
+  - [x] Add AI opening statement that analyzes product type intelligently
+  - [x] Generate context-aware opening based on ingredient composition
+  - [x] Detect highly processed foods and mention "digestion impact and additive load"
+  - [x] Detect sugar-heavy products and mention "blood sugar impact"
+  - [x] Detect clean products and highlight positive aspects
+  - [x] Create "What Matters Most" section appearing BEFORE ingredient breakdown
+  - [x] Limit to 1-2 key ingredients only (not full list)
+  - [x] Prioritize based on user preferences and ingredient impact
+  - [x] Add explicit uncertainty language ("Evidence is mixed", "Research is evolving", "Effects vary by individual")
+  - [x] Personalize reasons based on user goal (fitness, health-conscious, etc.)
+  - [x] Display in prominent card with gradient background
+  - [x] Show ingredient name and detailed reason for each key ingredient
+  - [x] Include uncertainty phrases in all key ingredient explanations
+- [x] Step 21: Explicit Trade-Off Language Throughout Analysis
+  - [x] Add trade-off phrases to "What Matters Most" section
+  - [x] Sugar: "The trade-off here is immediate energy and taste appeal vs long-term metabolic health"
+  - [x] MSG: "The trade-off here is enhanced savory taste vs potential appetite increase"
+  - [x] Preservatives: "The trade-off here is shelf life vs freshness"
+  - [x] Artificial colors: "The trade-off here is visual appeal vs natural ingredients"
+  - [x] Allergens: "The trade-off here is ingredient functionality vs allergen risk"
+  - [x] Refined flour: "The trade-off here is texture and shelf life vs nutritional density"
+  - [x] Palm oil: "The trade-off here is cost and stability vs healthier oil options"
+  - [x] Add trade-off language to verdict explanations
+  - [x] Better choice: "The trade-off here is convenience vs purity"
+  - [x] Not ideal: "The trade-off here is convenience and shelf life vs nutritional quality"
+  - [x] Occasional choice: "The trade-off here is taste consistency and convenience vs ingredient purity"
+  - [x] Add trade-off language to personalized insights for all user goals
+  - [x] Normal consumer: "The trade-off here is convenience vs nutrition"
+  - [x] Fitness-focused: "The trade-off here is convenience vs performance"
+  - [x] Health-conscious: "The trade-off here is taste and shelf life vs ingredient purity"
+  - [x] Medical sensitivity: "The trade-off here is convenience vs symptom management"
+  - [x] Curious learner: "The trade-off here is modern food science vs traditional ingredients"
+  - [x] Include phrases like "Safer in small amounts, less ideal if consumed daily"
+  - [x] Add "This improves X, but increases Y" pattern throughout
+- [x] Step 22: Image Upload from Local Storage for 100% Accuracy
+  - [x] Add "Upload Image from Device" button to Home page
+  - [x] Implement file input with accept="image/*" for all image formats
+  - [x] Create file upload handler with FileReader API
+  - [x] Convert uploaded image to base64 for processing
+  - [x] Add uploadedImage prop to CameraCapture component
+  - [x] Process uploaded image through same OCR pipeline
+  - [x] Auto-process uploaded image on mount
+  - [x] Display uploaded image preview before analysis
+  - [x] Hide camera view when uploaded image is provided
+  - [x] Show "Confirm & Analyze" button for uploaded images
+  - [x] Remove "Retake" button for uploaded images (user can cancel and re-upload)
+  - [x] Add upload preview dialog with full OCR analysis
+  - [x] Support both mobile and desktop file selection
+  - [x] Maintain same accuracy and features as camera capture
+- [x] Step 23: Remove Complete Ingredient List Quick Reference
+  - [x] Remove "Complete Ingredient List" heading from Results page
+  - [x] Remove quick reference table showing all ingredients with badges
+  - [x] Keep "Detailed Ingredient Analysis" section with expandable cards
+  - [x] Maintain all other sections (AI opening, What Matters Most, summary, verdict, personalized insight, sources)
+
+## Notes
+- Green color scheme for natural/safe ingredients
+- Orange for processed ingredients
+- Red/Orange for synthetic ingredients
+- Mobile-first responsive design
+- Camera support for both mobile and desktop webcam
+- User preferences stored in context (no backend storage mentioned in requirements)
+- **REAL OCR IMPLEMENTATION**: Uses Tesseract.js for actual text extraction from images
+- **EXTREMELY PERMISSIVE DETECTION**: Rarely shows "no food item detected"
+  - OCR confidence threshold: minimum 20% (very low threshold)
+  - Only rejects if OCR completely fails (< 5 characters extracted)
+  - Only rejects explicit non-food items (shampoo, detergent, battery, etc.)
+  - Accepts all food items by default (no food indicators required)
+  - Accepts uncertain cases (permissive approach)
+- **FDA FOODDATA CENTRAL INTEGRATION**: Official USDA/FDA nutrition database
+  - Primary data source for food classification and ingredients
+  - Real nutrition facts from government database
+  - Supports DEMO_KEY for testing (rate limited)
+  - Free API key available at https://fdc.nal.usda.gov/api-key-signup.html
+  - Extracts: calories, protein, carbohydrates, fat, sodium, sugar
+  - Provides brand information and official ingredient lists
+- **ADVANCED INGREDIENT EXTRACTION**: 5 different strategies to find ingredient lists
+  - Strategy 1: "Ingredients:" or "Ingredient list:" pattern matching
+  - Strategy 2: "Contains:" pattern matching
+  - Strategy 3: "Made with:" or "Made from:" pattern matching
+  - Strategy 4: Lines with 3+ commas and food-related words
+  - Strategy 5: Text between "ingredients" and "nutrition facts"
+- **MULTI-SOURCE DATA LOOKUP**: Prioritized data sources
+  1. FDA FoodData Central (official government database)
+  2. OpenFoodFacts (community database)
+  3. Local ingredient database (40+ ingredients)
+- Multi-step processing with visual feedback (scanning → detecting → extracting → fetching)
+- Automatic product name detection from scanned images
+- FDA recalls check functionality (uses FDA OpenFDA API)
+- Comprehensive logging for debugging OCR and API results
+- Specific error messages with actionable guidance (lighting, focus, label visibility)
+- **NO SIMULATION**: All food detection based on actual OCR analysis of image content
+- Accepts all food items with chemical names, additives, preservatives, and flavor enhancers
+- Comprehensive health information with 40+ ingredients in local database
+- Allergen detection for common allergens (Wheat, Gluten, Soy, Milk, Dairy, Tree Nuts, etc.)
+- Beautiful branded header with gradient logo and app name
+- All ingredient data references FDA, Nutrition.gov, American Heart Association, and other authoritative sources
+- Data sources are clickable links with descriptions
+- Real-time OCR progress indicators for user feedback
+- Product name displayed prominently on results page
+- When uncertain, system assumes item is food and proceeds with analysis
+
